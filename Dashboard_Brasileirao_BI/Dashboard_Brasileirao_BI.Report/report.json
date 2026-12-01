@@ -1,0 +1,144 @@
+{
+  "config": "{\"version\":\"5.57\",\"themeCollection\":{\"baseTheme\":{\"name\":\"CY24SU08\",\"version\":\"5.57\",\"type\":2}},\"activeSectionIndex\":1,\"defaultDrillFilterOtherVisuals\":true,\"settings\":{\"useNewFilterPaneExperience\":true,\"allowChangeFilterTypes\":true,\"useStylableVisualContainerHeader\":true,\"queryLimitOption\":6,\"exportDataMode\":1,\"useDefaultAggregateDisplayName\":true,\"useEnhancedTooltips\":true},\"objects\":{\"section\":[{\"properties\":{\"verticalAlignment\":{\"expr\":{\"Literal\":{\"Value\":\"'Top'\"}}}}}]}}",
+  "layoutOptimization": 0,
+  "resourcePackages": [
+    {
+      "resourcePackage": {
+        "disabled": false,
+        "items": [
+          {
+            "name": "CY24SU08",
+            "path": "BaseThemes/CY24SU08.json",
+            "type": 202
+          }
+        ],
+        "name": "SharedResources",
+        "type": 2
+      }
+    }
+  ],
+  "sections": [
+    {
+      "config": "{}",
+      "displayName": "Eficiencia e Mando",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.00,
+      "name": "6401870f80584953ce39",
+      "ordinal": 1,
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"0b7677d491f14a64e774\",\"layouts\":[{\"id\":0,\"position\":{\"x\":0,\"y\":569.9696048632219,\"z\":2,\"width\":736.2917933130699,\"height\":149.7872340425532,\"tabOrder\":2}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"dClubes.Clube\"},{\"queryRef\":\"_Medidas.Vitorias\"},{\"queryRef\":\"_Medidas.Empates\"},{\"queryRef\":\"_Medidas.Derrotas\"},{\"queryRef\":\"_Medidas.Aproveitamento Visitante (%)\"},{\"queryRef\":\"_Medidas.Indice Indisciplina\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"dClubes\",\"Type\":0},{\"Name\":\"_\",\"Entity\":\"_Medidas\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"Clube\"},\"Name\":\"dClubes.Clube\",\"NativeReferenceName\":\"Clube\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"_\"}},\"Property\":\"Vitorias\"},\"Name\":\"_Medidas.Vitorias\",\"NativeReferenceName\":\"Vitorias\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"_\"}},\"Property\":\"Empates\"},\"Name\":\"_Medidas.Empates\",\"NativeReferenceName\":\"Empates\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"_\"}},\"Property\":\"Derrotas\"},\"Name\":\"_Medidas.Derrotas\",\"NativeReferenceName\":\"Derrotas\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"_\"}},\"Property\":\"Aproveitamento Visitante (%)\"},\"Name\":\"_Medidas.Aproveitamento Visitante (%)\",\"NativeReferenceName\":\"Aproveitamento Visitante (%)\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"_\"}},\"Property\":\"Indice Indisciplina\"},\"Name\":\"_Medidas.Indice Indisciplina\",\"NativeReferenceName\":\"Indice Indisciplina\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]",
+          "height": 149.79,
+          "width": 736.29,
+          "x": 0.00,
+          "y": 569.97,
+          "z": 2.00
+        },
+        {
+          "config": "{\"name\":\"75251bffbed0633ff5e9\",\"layouts\":[{\"id\":0,\"position\":{\"x\":9.72644376899696,\"y\":289.84802431610944,\"z\":1,\"width\":571.9148936170213,\"height\":280.1215805471125,\"tabOrder\":1}}],\"singleVisual\":{\"visualType\":\"scatterChart\",\"projections\":{\"Category\":[{\"queryRef\":\"dClubes.Clube\",\"active\":true}],\"X\":[{\"queryRef\":\"_Medidas.Taxa Conversao Chutes (%)\",\"active\":true}],\"Y\":[{\"queryRef\":\"_Medidas.Aproveitamento (%)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"dClubes\",\"Type\":0},{\"Name\":\"_\",\"Entity\":\"_Medidas\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"Clube\"},\"Name\":\"dClubes.Clube\",\"NativeReferenceName\":\"Clube\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"_\"}},\"Property\":\"Taxa Conversao Chutes (%)\"},\"Name\":\"_Medidas.Taxa Conversao Chutes (%)\",\"NativeReferenceName\":\"Taxa Conversao Chutes (%)\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"_\"}},\"Property\":\"Aproveitamento (%)\"},\"Name\":\"_Medidas.Aproveitamento (%)\",\"NativeReferenceName\":\"Aproveitamento (%)\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]",
+          "height": 280.12,
+          "width": 571.91,
+          "x": 9.73,
+          "y": 289.85,
+          "z": 1.00
+        },
+        {
+          "config": "{\"name\":\"9de2e52456c44042b576\",\"layouts\":[{\"id\":0,\"position\":{\"x\":10,\"y\":0,\"width\":280,\"height\":280,\"z\":0,\"tabOrder\":0}}],\"singleVisual\":{\"visualType\":\"clusteredColumnChart\",\"projections\":{\"Category\":[{\"queryRef\":\"fDesempenhoClubePartida.Mando\",\"active\":true}],\"Y\":[{\"queryRef\":\"_Medidas.Aproveitamento (%)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"f\",\"Entity\":\"fDesempenhoClubePartida\",\"Type\":0},{\"Name\":\"_\",\"Entity\":\"_Medidas\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"f\"}},\"Property\":\"Mando\"},\"Name\":\"fDesempenhoClubePartida.Mando\",\"NativeReferenceName\":\"Mando\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"_\"}},\"Property\":\"Aproveitamento (%)\"},\"Name\":\"_Medidas.Aproveitamento (%)\",\"NativeReferenceName\":\"Aproveitamento (%)\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"_\"}},\"Property\":\"Aproveitamento (%)\"}}}]},\"drillFilterOtherVisuals\":true,\"hasDefaultSort\":true}}",
+          "filters": "[]",
+          "height": 280.00,
+          "width": 280.00,
+          "x": 10.00,
+          "y": 0.00,
+          "z": 0.00
+        }
+      ],
+      "width": 1280.00
+    },
+    {
+      "config": "{}",
+      "displayName": "visão geral",
+      "displayOption": 1,
+      "filters": "[]",
+      "height": 720.00,
+      "name": "90f28aced1c982a5d8d0",
+      "visualContainers": [
+        {
+          "config": "{\"name\":\"044a4ca10dc967c2eb0a\",\"layouts\":[{\"id\":0,\"position\":{\"x\":590,\"y\":0,\"width\":280,\"height\":280,\"z\":5,\"tabOrder\":5}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"_Medidas.Aproveitamento (%)\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"_\",\"Entity\":\"_Medidas\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"_\"}},\"Property\":\"Aproveitamento (%)\"},\"Name\":\"_Medidas.Aproveitamento (%)\",\"NativeReferenceName\":\"Aproveitamento (%)\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"_\"}},\"Property\":\"Aproveitamento (%)\"}}}]},\"drillFilterOtherVisuals\":true,\"hasDefaultSort\":true}}",
+          "filters": "[]",
+          "height": 280.00,
+          "width": 280.00,
+          "x": 590.00,
+          "y": 0.00,
+          "z": 5.00
+        },
+        {
+          "config": "{\"name\":\"2c44d18ce92d5cf8edda\",\"layouts\":[{\"id\":0,\"position\":{\"x\":10,\"y\":290,\"width\":280,\"height\":280,\"z\":1,\"tabOrder\":1}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"dCalendario.Ano\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"dCalendario\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"Ano\"},\"Name\":\"dCalendario.Ano\",\"NativeReferenceName\":\"Ano\"}],\"OrderBy\":[{\"Direction\":1,\"Expression\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"Ano\"}}}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"data\":[{\"properties\":{\"numericStart\":{\"expr\":{\"Literal\":{\"Value\":\"2012D\"}}},\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Between'\"}}}}}],\"general\":[{\"properties\":{\"filter\":{\"filter\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"dCalendario\",\"Type\":0}],\"Where\":[{\"Condition\":{\"Comparison\":{\"ComparisonKind\":2,\"Left\":{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"Ano\"}},\"Right\":{\"Literal\":{\"Value\":\"2012D\"}}}}}]}}}}]}}}",
+          "filters": "[]",
+          "height": 280.00,
+          "width": 280.00,
+          "x": 10.00,
+          "y": 290.00,
+          "z": 1.00
+        },
+        {
+          "config": "{\"name\":\"3b4231865bcdeb5e42a0\",\"layouts\":[{\"id\":0,\"position\":{\"x\":10,\"y\":0,\"width\":280,\"height\":280,\"z\":3,\"tabOrder\":3}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"_Medidas.Total Jogos\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"_\",\"Entity\":\"_Medidas\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"_\"}},\"Property\":\"Total Jogos\"},\"Name\":\"_Medidas.Total Jogos\",\"NativeReferenceName\":\"Total Jogos\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"_\"}},\"Property\":\"Total Jogos\"}}}]},\"drillFilterOtherVisuals\":true,\"hasDefaultSort\":true}}",
+          "filters": "[]",
+          "height": 280.00,
+          "width": 280.00,
+          "x": 10.00,
+          "y": 0.00,
+          "z": 3.00
+        },
+        {
+          "config": "{\"name\":\"4a5a00c19ef7eec4793e\",\"layouts\":[{\"id\":0,\"position\":{\"x\":10,\"y\":570,\"width\":280,\"height\":150,\"z\":2,\"tabOrder\":2}}],\"singleVisual\":{\"visualType\":\"slicer\",\"projections\":{\"Values\":[{\"queryRef\":\"dClubes.Regiao\",\"active\":true}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"dClubes\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"Regiao\"},\"Name\":\"dClubes.Regiao\",\"NativeReferenceName\":\"Regiao\"}]},\"drillFilterOtherVisuals\":true,\"objects\":{\"data\":[{\"properties\":{\"mode\":{\"expr\":{\"Literal\":{\"Value\":\"'Basic'\"}}}}}],\"general\":[{\"properties\":{\"filter\":{\"filter\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"dClubes\",\"Type\":0}],\"Where\":[{\"Condition\":{\"In\":{\"Expressions\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"Regiao\"}}],\"Values\":[[{\"Literal\":{\"Value\":\"'Nordeste'\"}}]]}}}]}}}}]}}}",
+          "filters": "[]",
+          "height": 150.00,
+          "width": 280.00,
+          "x": 10.00,
+          "y": 570.00,
+          "z": 2.00
+        },
+        {
+          "config": "{\"name\":\"4b2c83334effba58cd84\",\"layouts\":[{\"id\":0,\"position\":{\"x\":300,\"y\":0,\"width\":280,\"height\":280,\"z\":4,\"tabOrder\":4}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"_Medidas.Total Pontos\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"_\",\"Entity\":\"_Medidas\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"_\"}},\"Property\":\"Total Pontos\"},\"Name\":\"_Medidas.Total Pontos\",\"NativeReferenceName\":\"Total Pontos\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"_\"}},\"Property\":\"Total Pontos\"}}}]},\"drillFilterOtherVisuals\":true,\"hasDefaultSort\":true}}",
+          "filters": "[]",
+          "height": 280.00,
+          "width": 280.00,
+          "x": 300.00,
+          "y": 0.00,
+          "z": 4.00
+        },
+        {
+          "config": "{\"name\":\"66450e9facf655503098\",\"layouts\":[{\"id\":0,\"position\":{\"x\":590,\"y\":290,\"width\":280,\"height\":280,\"z\":9,\"tabOrder\":9}}],\"singleVisual\":{\"visualType\":\"lineChart\",\"projections\":{\"Category\":[{\"queryRef\":\"dCalendario.Ano\",\"active\":true}],\"Y\":[{\"queryRef\":\"_Medidas.Media Gols Marcados\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"dCalendario\",\"Type\":0},{\"Name\":\"_\",\"Entity\":\"_Medidas\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"Ano\"},\"Name\":\"dCalendario.Ano\",\"NativeReferenceName\":\"Ano\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"_\"}},\"Property\":\"Media Gols Marcados\"},\"Name\":\"_Medidas.Media Gols Marcados\",\"NativeReferenceName\":\"Media Gols Marcados\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"_\"}},\"Property\":\"Media Gols Marcados\"}}}]},\"drillFilterOtherVisuals\":true,\"hasDefaultSort\":true}}",
+          "filters": "[]",
+          "height": 280.00,
+          "width": 280.00,
+          "x": 590.00,
+          "y": 290.00,
+          "z": 9.00
+        },
+        {
+          "config": "{\"name\":\"c01e36e9598fc4c77692\",\"layouts\":[{\"id\":0,\"position\":{\"x\":880,\"y\":0,\"width\":280,\"height\":280,\"z\":6,\"tabOrder\":6}}],\"singleVisual\":{\"visualType\":\"card\",\"projections\":{\"Values\":[{\"queryRef\":\"_Medidas.Saldo de Gols\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"_\",\"Entity\":\"_Medidas\",\"Type\":0}],\"Select\":[{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"_\"}},\"Property\":\"Saldo de Gols\"},\"Name\":\"_Medidas.Saldo de Gols\",\"NativeReferenceName\":\"Saldo de Gols\"}],\"OrderBy\":[{\"Direction\":2,\"Expression\":{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"_\"}},\"Property\":\"Saldo de Gols\"}}}]},\"drillFilterOtherVisuals\":true,\"hasDefaultSort\":true}}",
+          "filters": "[]",
+          "height": 280.00,
+          "width": 280.00,
+          "x": 880.00,
+          "y": 0.00,
+          "z": 6.00
+        },
+        {
+          "config": "{\"name\":\"dd77a349b2b897f517f4\",\"layouts\":[{\"id\":0,\"position\":{\"x\":300,\"y\":570,\"width\":280,\"height\":150,\"z\":8,\"tabOrder\":8}}],\"singleVisual\":{\"visualType\":\"tableEx\",\"projections\":{\"Values\":[{\"queryRef\":\"dClubes.Clube\"},{\"queryRef\":\"_Medidas.Total Pontos\"}]},\"prototypeQuery\":{\"Version\":2,\"From\":[{\"Name\":\"d\",\"Entity\":\"dClubes\",\"Type\":0},{\"Name\":\"_\",\"Entity\":\"_Medidas\",\"Type\":0}],\"Select\":[{\"Column\":{\"Expression\":{\"SourceRef\":{\"Source\":\"d\"}},\"Property\":\"Clube\"},\"Name\":\"dClubes.Clube\",\"NativeReferenceName\":\"Clube\"},{\"Measure\":{\"Expression\":{\"SourceRef\":{\"Source\":\"_\"}},\"Property\":\"Total Pontos\"},\"Name\":\"_Medidas.Total Pontos\",\"NativeReferenceName\":\"Total Pontos\"}]},\"drillFilterOtherVisuals\":true}}",
+          "filters": "[]",
+          "height": 150.00,
+          "width": 280.00,
+          "x": 300.00,
+          "y": 570.00,
+          "z": 8.00
+        }
+      ],
+      "width": 1280.00
+    }
+  ]
+}

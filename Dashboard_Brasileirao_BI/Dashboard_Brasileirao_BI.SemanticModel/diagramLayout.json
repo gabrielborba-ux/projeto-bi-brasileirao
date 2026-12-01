@@ -1,0 +1,99 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 530.20763498557972,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 349.20763498557977,
+            "y": 523.89873499619478
+          },
+          "nodeIndex": "dClubes",
+          "nodeLineageTag": "21d2e09d-abd8-4037-9c6a-b3fa0752b85d",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 10,
+            "y": 522.41765954409664
+          },
+          "nodeIndex": "dEstadios",
+          "nodeLineageTag": "230303fb-b655-4465-aa8e-953f55820d11",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 232.31310218990444,
+            "y": -10
+          },
+          "nodeIndex": "dTecnicos",
+          "nodeLineageTag": "0017e1fd-a6fa-475d-9b33-027bcb8ecc8b",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 139.77079343314051,
+            "y": 170.84239021057192
+          },
+          "nodeIndex": "fDesempenhoClubePartida",
+          "nodeLineageTag": "88a1943a-86e0-42f3-b05a-a3c1aa305f34",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 623.20763498557972,
+            "y": 254.94936749809739
+          },
+          "nodeIndex": "dCalendario",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 897.20763498557972,
+            "y": 302.94936749809739
+          },
+          "nodeIndex": "_Medidas",
+          "nodeLineageTag": "1399dc37-fc91-4990-a6ec-f5a1f961f89c",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

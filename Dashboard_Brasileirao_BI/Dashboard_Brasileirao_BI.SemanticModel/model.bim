@@ -1,0 +1,1238 @@
+{
+  "compatibilityLevel": 1550,
+  "model": {
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"campeonato-brasileiro-full\",\"campeonato-brasileiro-estatisticas-full\",\"dClubes\",\"dEstadios\",\"dTecnicos\",\"fDesempenhoClubePartida\",\"_Medidas\"]"
+      },
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "1"
+      },
+      {
+        "name": "PBIDesktopVersion",
+        "value": "2.132.1053.0 (24.08)"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DevMode\"]"
+      }
+    ],
+    "culture": "pt-BR",
+    "cultures": [
+      {
+        "name": "pt-BR",
+        "linguisticMetadata": {
+          "content": {
+            "Language": "en-US",
+            "Version": "1.0.0"
+          },
+          "contentType": "json"
+        }
+      }
+    ],
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "expressions": [
+      {
+        "name": "campeonato-brasileiro-full",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navegação"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "expression": [
+          "let",
+          "    Fonte = Csv.Document(File.Contents(\"C:\\Users\\gabriel.b\\Downloads\\Brasileirao_Dataset-master\\Brasileirao_Dataset-master\\campeonato-brasileiro-full.csv\"),[Delimiter=\",\", Columns=16, Encoding=65001, QuoteStyle=QuoteStyle.None]),",
+          "    #\"Cabeçalhos Promovidos\" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),",
+          "    #\"Tipo Alterado\" = Table.TransformColumnTypes(#\"Cabeçalhos Promovidos\",{{\"ID\", Int64.Type}, {\"rodata\", Int64.Type}, {\"data\", type date}, {\"hora\", type time}, {\"mandante\", type text}, {\"visitante\", type text}, {\"formacao_mandante\", type text}, {\"formacao_visitante\", type text}, {\"tecnico_mandante\", type text}, {\"tecnico_visitante\", type text}, {\"vencedor\", type text}, {\"arena\", type text}, {\"mandante_Placar\", Int64.Type}, {\"visitante_Placar\", Int64.Type}, {\"mandante_Estado\", type text}, {\"visitante_Estado\", type text}})",
+          "in",
+          "    #\"Tipo Alterado\""
+        ],
+        "kind": "m",
+        "lineageTag": "76cd7552-0ccb-4516-923f-de2467e6a142"
+      },
+      {
+        "name": "campeonato-brasileiro-estatisticas-full",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navegação"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "expression": [
+          "let",
+          "    Fonte = Csv.Document(File.Contents(\"C:\\Users\\gabriel.b\\Downloads\\Brasileirao_Dataset-master\\Brasileirao_Dataset-master\\campeonato-brasileiro-estatisticas-full.csv\"),[Delimiter=\",\", Columns=13, Encoding=1252, QuoteStyle=QuoteStyle.None]),",
+          "    #\"Cabeçalhos Promovidos\" = Table.PromoteHeaders(Fonte, [PromoteAllScalars=true]),",
+          "    #\"Tipo Alterado\" = Table.TransformColumnTypes(#\"Cabeçalhos Promovidos\",{{\"partida_id\", Int64.Type}, {\"rodata\", Int64.Type}, {\"clube\", type text}, {\"chutes\", Int64.Type}, {\"chutes_no_alvo\", Int64.Type}, {\"posse_de_bola\", type text}, {\"passes\", Int64.Type}, {\"precisao_passes\", type text}, {\"faltas\", Int64.Type}, {\"cartao_amarelo\", Int64.Type}, {\"cartao_vermelho\", Int64.Type}, {\"impedimentos\", Int64.Type}, {\"escanteios\", Int64.Type}})",
+          "in",
+          "    #\"Tipo Alterado\""
+        ],
+        "kind": "m",
+        "lineageTag": "b66a1649-240d-45d0-9b03-3aac86dbd473"
+      }
+    ],
+    "relationships": [
+      {
+        "name": "AutoDetected_f43e27b9-0e89-4df1-9b74-1a8c964d1589",
+        "fromColumn": "SK_Clube",
+        "fromTable": "fDesempenhoClubePartida",
+        "toColumn": "SK_Clube",
+        "toTable": "dClubes"
+      },
+      {
+        "name": "AutoDetected_d1fb6d68-178f-40e9-8064-d542824d73fd",
+        "fromColumn": "SK_Estadio",
+        "fromTable": "fDesempenhoClubePartida",
+        "toColumn": "SK_Estadio",
+        "toTable": "dEstadios"
+      },
+      {
+        "name": "AutoDetected_dde96653-84c9-412c-8ba3-74d759205ba5",
+        "fromColumn": "SK_Tecnico",
+        "fromTable": "fDesempenhoClubePartida",
+        "toColumn": "SK_Tecnico",
+        "toTable": "dTecnicos"
+      },
+      {
+        "name": "807f2c83-a87e-46dc-3a37-a7fb9562bdde",
+        "fromColumn": "Data",
+        "fromTable": "fDesempenhoClubePartida",
+        "toColumn": "Date",
+        "toTable": "dCalendario"
+      }
+    ],
+    "roles": [
+      {
+        "name": "Diretoria_Executiva",
+        "annotations": [
+          {
+            "name": "PBI_Id",
+            "value": "e14055aca9ce4b8cbf03ec00556209d2"
+          }
+        ],
+        "modelPermission": "read"
+      },
+      {
+        "name": "Analista_Regional_Sudeste",
+        "annotations": [
+          {
+            "name": "PBI_Id",
+            "value": "da17281111914b49a87cd81b79e5186b"
+          }
+        ],
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "dClubes",
+            "filterExpression": "[Regiao] == \"sudoeste\""
+          }
+        ]
+      }
+    ],
+    "sourceQueryCulture": "pt-BR",
+    "tables": [
+      {
+        "name": "dClubes",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navegação"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Clube",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "3ce537fe-bcfb-4498-956e-80e2ad754212",
+            "sourceColumn": "Clube",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "UF",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "6cc6b4f9-024b-47a3-99e2-d51cc186dcd5",
+            "sourceColumn": "UF",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Regiao",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "a881caef-0d95-407b-87eb-ba91065f27f3",
+            "sourceColumn": "Regiao",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SK_Clube",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "c8e459ef-63c4-4fdc-818f-3441eda3e6bf",
+            "sourceColumn": "SK_Clube",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "21d2e09d-abd8-4037-9c6a-b3fa0752b85d",
+        "partitions": [
+          {
+            "name": "dClubes",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Origem = #\"campeonato-brasileiro-full\",",
+                "    Mandantes = Table.SelectColumns(Origem, {\"mandante\", \"mandante_Estado\"}),",
+                "    RenomeiaM = Table.RenameColumns(Mandantes, {{\"mandante\", \"Clube\"}, {\"mandante_Estado\", \"UF\"}}),",
+                "    Visitantes = Table.SelectColumns(Origem, {\"visitante\", \"visitante_Estado\"}),",
+                "    RenomeiaV = Table.RenameColumns(Visitantes, {{\"visitante\", \"Clube\"}, {\"visitante_Estado\", \"UF\"}}),",
+                "    Uniao = Table.Combine({RenomeiaM, RenomeiaV}),",
+                "    TextoLimpo = Table.TransformColumns(Uniao, {{\"Clube\", Text.Trim, type text}, {\"UF\", Text.Upper, type text}}),",
+                "    SemDuplicadas = Table.Distinct(TextoLimpo, {\"Clube\"}),",
+                "    Ordenado = Table.Sort(SemDuplicadas, {{\"Clube\", Order.Ascending}}),",
+                "    AdicionaRegiao = Table.AddColumn(Ordenado, \"Regiao\", each ",
+                "        if List.Contains({\"SP\", \"RJ\", \"MG\", \"ES\"}, [UF]) then \"Sudeste\"",
+                "        else if List.Contains({\"PR\", \"SC\", \"RS\"}, [UF]) then \"Sul\"",
+                "        else if List.Contains({\"BA\", \"PE\", \"CE\", \"RN\", \"AL\", \"SE\", \"PB\", \"MA\", \"PI\"}, [UF]) then \"Nordeste\"",
+                "        else if List.Contains({\"GO\", \"MT\", \"MS\", \"DF\"}, [UF]) then \"Centro-Oeste\"",
+                "        else \"Norte\", type text),",
+                "    AdicionaSK = Table.AddIndexColumn(AdicionaRegiao, \"SK_Clube\", 1, 1, Int64.Type)",
+                "in",
+                "    AdicionaSK"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "DateTableTemplate_e5e0322a-8edc-4b00-a5e6-c8934e42fd81",
+        "annotations": [
+          {
+            "name": "__PBI_TemplateDateTable",
+            "value": "true"
+          },
+          {
+            "name": "DefaultItem",
+            "value": "DateHierarchy"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              }
+            ],
+            "dataCategory": "PaddedDateTableDates",
+            "dataType": "dateTime",
+            "formatString": "General Date",
+            "isHidden": true,
+            "isNameInferred": true,
+            "lineageTag": "ae7b3847-ae68-406f-82cf-2bd7e388e38f",
+            "sourceColumn": "[Date]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Ano",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Year"
+              }
+            ],
+            "dataCategory": "Years",
+            "dataType": "int64",
+            "expression": "YEAR([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "fe58de8f-43a1-40a8-9280-3c061e645b7a",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "MonthNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "MonthNumber"
+              }
+            ],
+            "dataCategory": "MonthOfYear",
+            "dataType": "int64",
+            "expression": "MONTH([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "d1f895fa-bf8c-4680-a46d-c4456c0a2f36",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Mês",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Month"
+              }
+            ],
+            "dataCategory": "Months",
+            "dataType": "string",
+            "expression": "FORMAT([Date], \"MMMM\")",
+            "isHidden": true,
+            "lineageTag": "122db175-672f-47cf-820b-d458a0e0d83b",
+            "sortByColumn": "MonthNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "QuarterNo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "QuarterNumber"
+              }
+            ],
+            "dataCategory": "QuarterOfYear",
+            "dataType": "int64",
+            "expression": "INT(([MonthNo] + 2) / 3)",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "6087f2cd-5545-41f6-b2e8-36531d51af0d",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Trimestre",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Quarter"
+              }
+            ],
+            "dataCategory": "Quarters",
+            "dataType": "string",
+            "expression": "\"Trim \" & [QuarterNo]",
+            "isHidden": true,
+            "lineageTag": "ee720fc8-19fe-4477-a7fa-ed00e03f7042",
+            "sortByColumn": "QuarterNo",
+            "summarizeBy": "none",
+            "type": "calculated"
+          },
+          {
+            "name": "Dia",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "User"
+              },
+              {
+                "name": "TemplateId",
+                "value": "Day"
+              }
+            ],
+            "dataCategory": "DayOfMonth",
+            "dataType": "int64",
+            "expression": "DAY([Date])",
+            "formatString": "0",
+            "isHidden": true,
+            "lineageTag": "6a855750-e2d0-4b0d-86ad-fffaecd8ccd9",
+            "summarizeBy": "none",
+            "type": "calculated"
+          }
+        ],
+        "hierarchies": [
+          {
+            "name": "Hierarquia de datas",
+            "annotations": [
+              {
+                "name": "TemplateId",
+                "value": "DateHierarchy"
+              }
+            ],
+            "levels": [
+              {
+                "name": "Ano",
+                "column": "Ano",
+                "lineageTag": "249cd0c9-bb3e-471b-aeed-b3e69ca758d0",
+                "ordinal": 0
+              },
+              {
+                "name": "Trimestre",
+                "column": "Trimestre",
+                "lineageTag": "81edb764-af0e-477d-bb57-ead10ec34d6e",
+                "ordinal": 1
+              },
+              {
+                "name": "Mês",
+                "column": "Mês",
+                "lineageTag": "5adc023f-2976-445c-8338-851cd8032281",
+                "ordinal": 2
+              },
+              {
+                "name": "Dia",
+                "column": "Dia",
+                "lineageTag": "8ad21539-e61a-4e38-908e-80a5ea2004b5",
+                "ordinal": 3
+              }
+            ],
+            "lineageTag": "65cebde8-6e12-4233-8f1f-8717b7257801"
+          }
+        ],
+        "isHidden": true,
+        "isPrivate": true,
+        "lineageTag": "57d31ae8-59fe-4f66-9980-1efb555e00fa",
+        "partitions": [
+          {
+            "name": "DateTableTemplate_e5e0322a-8edc-4b00-a5e6-c8934e42fd81",
+            "mode": "import",
+            "source": {
+              "expression": "Calendar(Date(2015,1,1), Date(2015,1,1))",
+              "type": "calculated"
+            }
+          }
+        ]
+      },
+      {
+        "name": "dEstadios",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navegação"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Estadio",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "4954bd84-ca6b-477e-a51c-4923fa57bcb9",
+            "sourceColumn": "Estadio",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SK_Estadio",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "9ec366b2-dcb6-4df4-ab35-133ec4b4f27b",
+            "sourceColumn": "SK_Estadio",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "230303fb-b655-4465-aa8e-953f55820d11",
+        "partitions": [
+          {
+            "name": "dEstadios",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Origem = #\"campeonato-brasileiro-full\",",
+                "    Seleciona = Table.SelectColumns(Origem, {\"arena\"}),",
+                "    Renomeia = Table.RenameColumns(Seleciona, {{\"arena\", \"Estadio\"}}),",
+                "    Limpa = Table.TransformColumns(Renomeia, {{\"Estadio\", each if _ = null or Text.Trim(_) = \"\" then \"Nao Informado\" else Text.Trim(_), type text}}),",
+                "    SemDuplicadas = Table.Distinct(Limpa, {\"Estadio\"}),",
+                "    Ordenado = Table.Sort(SemDuplicadas, {{\"Estadio\", Order.Ascending}}),",
+                "    AdicionaSK = Table.AddIndexColumn(Ordenado, \"SK_Estadio\", 1, 1, Int64.Type)",
+                "in",
+                "    AdicionaSK"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "dTecnicos",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navegação"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Tecnico",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "174d325e-afc3-4878-b324-92e7a92bada2",
+            "sourceColumn": "Tecnico",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SK_Tecnico",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "ac20e1d0-8e61-4033-be3d-0fc38f60f01d",
+            "sourceColumn": "SK_Tecnico",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "0017e1fd-a6fa-475d-9b33-027bcb8ecc8b",
+        "partitions": [
+          {
+            "name": "dTecnicos",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Origem = #\"campeonato-brasileiro-full\",",
+                "    TecM = Table.RenameColumns(Table.SelectColumns(Origem, {\"tecnico_mandante\"}), {{\"tecnico_mandante\", \"Tecnico\"}}),",
+                "    TecV = Table.RenameColumns(Table.SelectColumns(Origem, {\"tecnico_visitante\"}), {{\"tecnico_visitante\", \"Tecnico\"}}),",
+                "    Uniao = Table.Combine({TecM, TecV}),",
+                "    Limpa = Table.TransformColumns(Uniao, {{\"Tecnico\", each if _ = null or Text.Trim(_) = \"\" then \"Nao Informado\" else Text.Trim(_), type text}}),",
+                "    SemDuplicadas = Table.Distinct(Limpa, {\"Tecnico\"}),",
+                "    Ordenado = Table.Sort(SemDuplicadas, {{\"Tecnico\", Order.Ascending}}),",
+                "    AdicionaSK = Table.AddIndexColumn(Ordenado, \"SK_Tecnico\", 1, 1, Int64.Type)",
+                "in",
+                "    AdicionaSK"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "fDesempenhoClubePartida",
+        "annotations": [
+          {
+            "name": "PBI_NavigationStepName",
+            "value": "Navegação"
+          },
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "ID_Partida",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "191b6c82-0abc-4fc8-b182-be78673cb266",
+            "sourceColumn": "ID_Partida",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Rodada",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "8b3d93b1-4522-4468-b9a7-b99266b3e639",
+            "sourceColumn": "Rodada",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Data",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "Long Date",
+            "lineageTag": "de4bd033-40d1-499b-a435-7e74293fa20e",
+            "sourceColumn": "Data",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Gols_Pro",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "9337338f-c2bf-4a47-b066-e4ca35e78e55",
+            "sourceColumn": "Gols_Pro",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Gols_Contra",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "a279f380-2641-41bb-ba98-69c89d00ee9d",
+            "sourceColumn": "Gols_Contra",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Mando",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "6b253c4e-de39-4184-b840-7b8e7788d432",
+            "sourceColumn": "Mando",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Chutes",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "21a33978-76fd-47c0-8fc6-3ca854af29cf",
+            "sourceColumn": "Chutes",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Chutes_Alvo",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "2a9282a0-9c8b-4498-ab79-0060d1de2a10",
+            "sourceColumn": "Chutes_Alvo",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Posse_Bola",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "c10f4c04-7067-404d-bd90-d488342aed17",
+            "sourceColumn": "Posse_Bola",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Passes",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "298d6d52-9cb9-4038-b2a0-d284a9a96a6f",
+            "sourceColumn": "Passes",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Faltas",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "c51c3d86-b264-407c-904f-44105a557e11",
+            "sourceColumn": "Faltas",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Cartoes_Amarelos",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "2494ab8b-5df7-45a4-927c-11c7d84d7b6a",
+            "sourceColumn": "Cartoes_Amarelos",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Cartoes_Vermelhos",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "f89e7296-6f88-4ca1-b21d-ebb916b55e54",
+            "sourceColumn": "Cartoes_Vermelhos",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "Escanteios",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "50f78549-34ba-4354-b6cf-2cace19861e0",
+            "sourceColumn": "Escanteios",
+            "summarizeBy": "sum"
+          },
+          {
+            "name": "SK_Clube",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "43a64c80-5eb5-4386-8777-7fb994e3bd50",
+            "sourceColumn": "SK_Clube",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SK_Estadio",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "79073cbb-c578-452e-98d9-2e6c57f06210",
+            "sourceColumn": "SK_Estadio",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SK_Tecnico",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "e69dd075-b7d0-421a-955d-62e6c7386ae7",
+            "sourceColumn": "SK_Tecnico",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Resultado",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "491e304b-d603-4b97-8480-9d9c0fee87ec",
+            "sourceColumn": "Resultado",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Pontos",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "lineageTag": "5f3b1682-5aa5-4c6a-91cc-fa5dbe8d4ec4",
+            "sourceColumn": "Pontos",
+            "summarizeBy": "sum"
+          }
+        ],
+        "lineageTag": "88a1943a-86e0-42f3-b05a-a3c1aa305f34",
+        "partitions": [
+          {
+            "name": "fDesempenhoClubePartida",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Partidas = #\"campeonato-brasileiro-full\",",
+                "    Estatisticas = #\"campeonato-brasileiro-estatisticas-full\",",
+                "    ",
+                "    // Visao Mandante",
+                "    BaseM = Table.SelectColumns(Partidas, {\"ID\", \"rodata\", \"data\", \"mandante\", \"tecnico_mandante\", \"arena\", \"mandante_Placar\", \"visitante_Placar\"}),",
+                "    AddMandoM = Table.AddColumn(BaseM, \"Mando\", each \"Mandante\", type text),",
+                "    RenM = Table.RenameColumns(AddMandoM, {",
+                "        {\"ID\", \"ID_Partida\"}, {\"rodata\", \"Rodada\"}, {\"data\", \"Data\"}, ",
+                "        {\"mandante\", \"Clube\"}, {\"tecnico_mandante\", \"Tecnico\"}, {\"arena\", \"Estadio\"},",
+                "        {\"mandante_Placar\", \"Gols_Pro\"}, {\"visitante_Placar\", \"Gols_Contra\"}",
+                "    }),",
+                "",
+                "    // Visao Visitante",
+                "    BaseV = Table.SelectColumns(Partidas, {\"ID\", \"rodata\", \"data\", \"visitante\", \"tecnico_visitante\", \"arena\", \"visitante_Placar\", \"mandante_Placar\"}),",
+                "    AddMandoV = Table.AddColumn(BaseV, \"Mando\", each \"Visitante\", type text),",
+                "    RenV = Table.RenameColumns(AddMandoV, {",
+                "        {\"ID\", \"ID_Partida\"}, {\"rodata\", \"Rodada\"}, {\"data\", \"Data\"}, ",
+                "        {\"visitante\", \"Clube\"}, {\"tecnico_visitante\", \"Tecnico\"}, {\"arena\", \"Estadio\"},",
+                "        {\"visitante_Placar\", \"Gols_Pro\"}, {\"mandante_Placar\", \"Gols_Contra\"}",
+                "    }),",
+                "",
+                "    // Empilha Mandante + Visitante",
+                "    FatoBase = Table.Combine({RenM, RenV}),",
+                "    LimpaTextos = Table.TransformColumns(FatoBase, {",
+                "        {\"Clube\", Text.Trim, type text},",
+                "        {\"Tecnico\", each if _ = null or Text.Trim(_) = \"\" then \"Nao Informado\" else Text.Trim(_), type text},",
+                "        {\"Estadio\", each if _ = null or Text.Trim(_) = \"\" then \"Nao Informado\" else Text.Trim(_), type text}",
+                "    }),",
+                "",
+                "    // Merge com Estatisticas",
+                "    EstLimpa = Table.TransformColumns(Estatisticas, {{\"clube\", Text.Trim, type text}}),",
+                "    MergeEst = Table.NestedJoin(LimpaTextos, {\"ID_Partida\", \"Clube\"}, EstLimpa, {\"partida_id\", \"clube\"}, \"Est\", JoinKind.LeftOuter),",
+                "    ExpandeEst = Table.ExpandTableColumn(MergeEst, \"Est\", {\"chutes\", \"chutes_no_alvo\", \"posse_de_bola\", \"passes\", \"faltas\", \"cartao_amarelo\", \"cartao_vermelho\", \"escanteios\"}, {\"Chutes\", \"Chutes_Alvo\", \"Posse_Bola\", \"Passes\", \"Faltas\", \"Cartoes_Amarelos\", \"Cartoes_Vermelhos\", \"Escanteios\"}),",
+                "",
+                "    // Merge com Dimensoes para trazer Surrogate Keys",
+                "    MergeClube = Table.NestedJoin(ExpandeEst, {\"Clube\"}, dClubes, {\"Clube\"}, \"DimC\", JoinKind.LeftOuter),",
+                "    ExpClube = Table.ExpandTableColumn(MergeClube, \"DimC\", {\"SK_Clube\"}, {\"SK_Clube\"}),",
+                "    ",
+                "    MergeEstadio = Table.NestedJoin(ExpClube, {\"Estadio\"}, dEstadios, {\"Estadio\"}, \"DimE\", JoinKind.LeftOuter),",
+                "    ExpEstadio = Table.ExpandTableColumn(MergeEstadio, \"DimE\", {\"SK_Estadio\"}, {\"SK_Estadio\"}),",
+                "",
+                "    MergeTec = Table.NestedJoin(ExpEstadio, {\"Tecnico\"}, dTecnicos, {\"Tecnico\"}, \"DimT\", JoinKind.LeftOuter),",
+                "    ExpTec = Table.ExpandTableColumn(MergeTec, \"DimT\", {\"SK_Tecnico\"}, {\"SK_Tecnico\"}),",
+                "",
+                "    // Colunas de Resultado e Pontos",
+                "    AddResultado = Table.AddColumn(ExpTec, \"Resultado\", each if [Gols_Pro] > [Gols_Contra] then \"Vitoria\" else if [Gols_Pro] = [Gols_Contra] then \"Empate\" else \"Derrota\", type text),",
+                "    AddPontos = Table.AddColumn(AddResultado, \"Pontos\", each if [Gols_Pro] > [Gols_Contra] then 3 else if [Gols_Pro] = [Gols_Contra] then 1 else 0, Int64.Type),",
+                "",
+                "    // Remove colunas descritivas e ajusta tipos",
+                "    RemoveTexto = Table.RemoveColumns(AddPontos, {\"Clube\", \"Tecnico\", \"Estadio\"}),",
+                "    TiposFinais = Table.TransformColumnTypes(RemoveTexto, {",
+                "        {\"ID_Partida\", Int64.Type}, {\"Rodada\", Int64.Type}, {\"Data\", type date},",
+                "        {\"Gols_Pro\", Int64.Type}, {\"Gols_Contra\", Int64.Type},",
+                "        {\"Chutes\", Int64.Type}, {\"Chutes_Alvo\", Int64.Type}, {\"Passes\", Int64.Type},",
+                "        {\"Faltas\", Int64.Type}, {\"Cartoes_Amarelos\", Int64.Type}, {\"Cartoes_Vermelhos\", Int64.Type}, {\"Escanteios\", Int64.Type}",
+                "    })",
+                "in",
+                "    TiposFinais"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "dCalendario",
+        "annotations": [
+          {
+            "name": "PBI_Id",
+            "value": "9bf61306fbfd4973a8b3acd975d59538"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Date",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "dateTime",
+            "formatString": "General Date",
+            "isDataTypeInferred": true,
+            "isKey": true,
+            "isNameInferred": true,
+            "lineageTag": "3b637eb3-35e4-4b49-9bb1-1dcaf948d543",
+            "sourceColumn": "[Date]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Ano",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "isDataTypeInferred": true,
+            "isNameInferred": true,
+            "lineageTag": "4b799730-8637-436b-90f5-8ce9e25b381a",
+            "sourceColumn": "[Ano]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Mes_Num",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "isDataTypeInferred": true,
+            "isNameInferred": true,
+            "lineageTag": "fd99953e-a366-4db2-8782-e90b3464edea",
+            "sourceColumn": "[Mes_Num]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Mes_Nome",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "isDataTypeInferred": true,
+            "isNameInferred": true,
+            "lineageTag": "1fe55470-468d-4022-af6f-4725a0df8f7a",
+            "sourceColumn": "[Mes_Nome]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Trimestre",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "isDataTypeInferred": true,
+            "isNameInferred": true,
+            "lineageTag": "1ded7f4d-c3f9-4588-81d1-aed27e1e6a76",
+            "sourceColumn": "[Trimestre]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Ano_Mes",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "isDataTypeInferred": true,
+            "isNameInferred": true,
+            "lineageTag": "147923e3-67b2-41f6-bedc-9e2c10cdfca6",
+            "sourceColumn": "[Ano_Mes]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          },
+          {
+            "name": "Dia_Semana",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "isDataTypeInferred": true,
+            "isNameInferred": true,
+            "lineageTag": "187e6546-54e7-49d4-b143-d09f6bbf69e1",
+            "sourceColumn": "[Dia_Semana]",
+            "summarizeBy": "none",
+            "type": "calculatedTableColumn"
+          }
+        ],
+        "dataCategory": "Time",
+        "lineageTag": "b42b585c-69a5-4f75-ae8f-902cfd5327bd",
+        "partitions": [
+          {
+            "name": "dCalendario",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "",
+                "ADDCOLUMNS (",
+                "    CALENDAR ( DATE ( 2003, 1, 1 ), DATE ( 2024, 12, 31 ) ),",
+                "    \"Ano\", YEAR ( [Date] ),",
+                "    \"Mes_Num\", MONTH ( [Date] ),",
+                "    \"Mes_Nome\", FORMAT ( [Date], \"mmmm\", \"pt-BR\" ),",
+                "    \"Trimestre\", \"T\" & QUARTER ( [Date] ),",
+                "    \"Ano_Mes\", FORMAT ( [Date], \"YYYY-MM\" ),",
+                "    \"Dia_Semana\", FORMAT ( [Date], \"dddd\", \"pt-BR\" )",
+                ")"
+              ],
+              "type": "calculated"
+            }
+          }
+        ]
+      },
+      {
+        "name": "_Medidas",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "lineageTag": "1399dc37-fc91-4990-a6ec-f5a1f961f89c",
+        "measures": [
+          {
+            "name": "Total Jogos",
+            "expression": "COUNTROWS ( fDesempenhoClubePartida )",
+            "formatString": "0",
+            "lineageTag": "d94fdcf0-4a75-43b6-b270-e3f3cea275f1"
+          },
+          {
+            "name": "Total Pontos",
+            "expression": "SUM ( fDesempenhoClubePartida[Pontos] )",
+            "formatString": "0",
+            "lineageTag": "5bd436f0-2b69-48fc-937e-31571d89212e"
+          },
+          {
+            "name": "Pontos Disputados",
+            "expression": "[Total Jogos] * 3",
+            "formatString": "0",
+            "lineageTag": "e00d179b-449e-4cb1-b86a-41f994e7df90"
+          },
+          {
+            "name": "Aproveitamento (%)",
+            "expression": "DIVIDE ( [Total Pontos], [Pontos Disputados], 0 )",
+            "formatString": "0.00%;-0.00%;0.00%",
+            "lineageTag": "fa35f54e-51f0-4e93-9f46-e40e5a6fbbe1"
+          },
+          {
+            "name": "Vitorias",
+            "expression": "CALCULATE ( [Total Jogos], fDesempenhoClubePartida[Resultado] = \"Vitoria\" )",
+            "formatString": "0",
+            "lineageTag": "4d74beb4-8007-4466-a33f-7a9bc0565401"
+          },
+          {
+            "name": "Empates",
+            "expression": "CALCULATE ( [Total Jogos], fDesempenhoClubePartida[Resultado] = \"Empate\" )",
+            "formatString": "0",
+            "lineageTag": "2d2955d3-145d-42ea-94cd-71152114c3b9"
+          },
+          {
+            "name": "Derrotas",
+            "expression": "CALCULATE ( [Total Jogos], fDesempenhoClubePartida[Resultado] = \"Derrota\" )",
+            "formatString": "0",
+            "lineageTag": "773e0773-ef3e-46cf-b424-ae43c294fed3"
+          },
+          {
+            "name": "Gols Marcados",
+            "expression": "SUM ( fDesempenhoClubePartida[Gols_Pro] )",
+            "formatString": "0",
+            "lineageTag": "6cc54755-7da0-49af-b756-f142f02e186a"
+          },
+          {
+            "name": "Gols Sofridos",
+            "expression": "SUM ( fDesempenhoClubePartida[Gols_Contra] )",
+            "formatString": "0",
+            "lineageTag": "fc33ece6-96a0-4c50-96d5-b2880883426c"
+          },
+          {
+            "name": "Saldo de Gols",
+            "expression": "[Gols Marcados] - [Gols Sofridos]",
+            "formatString": "0",
+            "lineageTag": "a8871b6d-f9d6-4fd5-9cd5-84cb023b2eb7"
+          },
+          {
+            "name": "Media Gols Marcados",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "expression": "DIVIDE ( [Gols Marcados], [Total Jogos], 0 )",
+            "lineageTag": "84ec2b77-1144-4d5f-a3f3-26d3d9d17dbf"
+          },
+          {
+            "name": "Media Gols Sofridos",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "expression": "DIVIDE ( [Gols Sofridos], [Total Jogos], 0 )",
+            "lineageTag": "d9cab7dc-bd9d-4746-b434-b7fcd8763200"
+          },
+          {
+            "name": "Taxa Conversao Chutes (%)",
+            "expression": "DIVIDE ( [Gols Marcados], SUM ( fDesempenhoClubePartida[Chutes_Alvo] ), 0 )",
+            "formatString": "0.00%;-0.00%;0.00%",
+            "lineageTag": "820ab152-abe6-4436-9b25-baf60a0cb8d6"
+          },
+          {
+            "name": "Indice Indisciplina",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "expression": [
+              "",
+              "DIVIDE (",
+              "    SUM ( fDesempenhoClubePartida[Cartoes_Amarelos] ) + ( SUM ( fDesempenhoClubePartida[Cartoes_Vermelhos] ) * 3 ),",
+              "    [Total Jogos],",
+              "    0",
+              ")"
+            ],
+            "lineageTag": "b2de8ff0-3498-4b0a-8b4a-766674af0271"
+          },
+          {
+            "name": "Aproveitamento Visitante (%)",
+            "expression": [
+              "",
+              "CALCULATE (",
+              "    [Aproveitamento (%)],",
+              "    fDesempenhoClubePartida[Mando] = \"Visitante\"",
+              ")"
+            ],
+            "formatString": "0.00%;-0.00%;0.00%",
+            "lineageTag": "4df2d90f-74e9-43bc-80a7-75de1eb39b66"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "_Medidas",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText(\"i44FAA==\", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#\"Coluna 1\" = _t]),",
+                "    #\"Tipo Alterado\" = Table.TransformColumnTypes(Fonte,{{\"Coluna 1\", type text}}),",
+                "    #\"Colunas Removidas\" = Table.RemoveColumns(#\"Tipo Alterado\",{\"Coluna 1\"})",
+                "in",
+                "    #\"Colunas Removidas\""
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
